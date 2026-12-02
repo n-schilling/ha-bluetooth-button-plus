@@ -176,7 +176,7 @@ Target: the *Buzz* button, or its device. *Start buzzer* and *Stop buzzer* are n
 
 During setup the integration connects once to the button and reads its volume. A button that is not paired refuses that, and the setup says so.
 
-Requires Home Assistant 2026.11 or later and a Bluetooth adapter on the Home Assistant machine. Without the Marketplace, copy `custom_components/bluetooth_button_plus` into the `custom_components` folder of your configuration directory and restart. There are no requirements outside Home Assistant.
+Requires Home Assistant 2026.12 or later and a Bluetooth adapter on the Home Assistant machine. Without the Marketplace, copy `custom_components/bluetooth_button_plus` into the `custom_components` folder of your configuration directory and restart. There are no requirements outside Home Assistant.
 
 ### Pairing
 

@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-02
+
+### Changed
+
+- Requires Home Assistant 2026.12 or later
+
 ## [0.5.0] - 2026-11-10
 
 ### Fixed
