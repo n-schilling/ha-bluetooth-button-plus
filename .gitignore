@@ -3,4 +3,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.venv-panel/
 .coverage
+custom_components/bluetooth_button_plus/BUILD
