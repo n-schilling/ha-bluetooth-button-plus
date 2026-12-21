@@ -14,7 +14,7 @@ body:
     attributes:
       label: Integration version
       description: From the integration's entry under Settings → Devices & services, or the Marketplace.
-      placeholder: e.g. 0.6.0
+      placeholder: x.y.z
     validations:
       required: true
   - type: input
@@ -36,6 +36,6 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: Log
-      description: Log lines of bluetooth_button_plus, with debug logging if you can. They can contain Bluetooth addresses; replace them before posting if you prefer.
+      label: Diagnostics or log
+      description: Download the diagnostics under Settings → Devices & services → Bluetooth Button Plus → ⋮ → Download diagnostics; they leave out the address. Log lines of bluetooth_button_plus, with debug logging if you can. They can contain Bluetooth addresses; replace them before posting if you prefer.
       render: text
