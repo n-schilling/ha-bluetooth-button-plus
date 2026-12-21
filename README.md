@@ -60,7 +60,7 @@ sequenceDiagram
 
 Every command connects, writes and disconnects right away: the button is a battery device and advertises only while nothing is connected. *Start buzzer* writes the volume and the 1, *Stop buzzer* the 0. *Buzz* and the action `buzz` start the buzzer the same way and stop it after the duration, in the background; the call returns once the buzzer started.
 
-Commands for one button run one after the other, never interleaved. A new buzz or *Stop buzzer* replaces a pending timed stop only once its own write succeeded: if a second buzz cannot reach the button, the first one still stops on time. Unloading the integration (a reload or an update) drops a pending stop and waits for a command in progress; the button then stops the buzzer by itself after a minute at the latest.
+Commands for one button run one after the other, never interleaved. A new buzz or *Stop buzzer* replaces a pending timed stop only once its own write succeeded: if a second buzz cannot reach the button, the first one still stops on time. A timed stop that cannot reach the button is logged as a warning; the button then stops the buzzer by itself after a minute. Unloading the integration (a reload or an update) drops a pending stop and waits for a command in progress; the button then stops the buzzer by itself after a minute at the latest.
 
 ### Range and availability
 
@@ -72,9 +72,9 @@ stateDiagram-v2
     Available --> Unavailable: only a proxy still sees it
 ```
 
-The buttons are available only while the adapter of the Home Assistant machine sees the button. A Bluetooth proxy does not count, not even one that can connect: Shelly devices as proxies only forward advertisements, and an [ESPHome proxy](https://esphome.io/components/bluetooth_proxy.html) holds no bond with the button, which refuses it. With several adapters on the machine, the one with the best signal is used.
+The buttons *Buzz*, *Start buzzer* and *Stop buzzer* are available only while the adapter of the Home Assistant machine sees the button; the two numbers are always available. A Bluetooth proxy does not count, not even one that can connect: Shelly devices as proxies only forward advertisements, and an [ESPHome proxy](https://esphome.io/components/bluetooth_proxy.html) holds no bond with the button, which refuses it. With several adapters on the machine, the one with the best signal is used.
 
-Out of range, the entities are *unavailable*, and Home Assistant skips a press or the action for an unavailable entity: an automation goes on, and the log notes that the entity is unavailable. Only in the short gap between the last advertisement and the moment Home Assistant marks the button unavailable does a press fail with a message of its own.
+Out of range, these buttons are *unavailable*, and Home Assistant skips a press or the action for an unavailable entity: an automation goes on, and the log notes that the entity is unavailable. Only in the short gap between the last advertisement and the moment Home Assistant marks the button unavailable does a press fail with a message of its own.
 
 ### Settings
 
@@ -137,9 +137,9 @@ The device of the button works as target as well; it buzzes once.
 
 ## Troubleshooting
 
-- **The entities are unavailable, but the button is seen:** another integration may see it through a Bluetooth proxy. Only the adapter of the Home Assistant machine counts; bring the button closer to the machine. The log notes once when the button leaves the range of the machine's adapter and once when it is back. The diagnostics (**Settings → Devices & services → Bluetooth Button Plus → ⋮ → Download diagnostics**) list which adapters and proxies see it, with their signal, and whether a command or a timed stop is running.
+- **The buttons are unavailable, but the button is seen:** another integration may see it through a Bluetooth proxy. Only the adapter of the Home Assistant machine counts; bring the button closer to the machine. The log notes once when the button leaves the range of the machine's adapter and once when it is back. The diagnostics (**Settings → Devices & services → Bluetooth Button Plus → ⋮ → Download diagnostics**) list which adapters and proxies see it, with their signal, and whether a command or a timed stop is running.
 - **Setup or a press says the button refused the access:** the bond is missing. A button remembers four paired devices and a fifth replaces the one used least; pair it again, see [Pairing](#pairing).
-- **"Could not connect":** the button is busy with another connection (the Shelly app, for example) or at the edge of the range; try again.
+- **"Could not connect":** the integration tries three times before it gives up. The button is busy with another connection (the Shelly app, for example) or at the edge of the range; try again.
 - **A press succeeds, but nothing beeps:** enable *Buzzer* in the device settings of the Shelly app, and check that *Buzzer volume* is not 0.
 
 ## Interface
@@ -180,7 +180,7 @@ Requires Home Assistant 2026.12 or later and a Bluetooth adapter on the Home Ass
 
 ### Pairing
 
-On a Linux host (Home Assistant OS, Supervised, Container) pair once with `bluetoothctl`; the bond is stored by BlueZ and survives restarts. On Home Assistant OS, `bluetoothctl` runs on the host, reachable through the [SSH access to the host](https://developers.home-assistant.io/docs/operating-system/debugging/) on port 22222.
+On a Linux host (Home Assistant OS, Container) pair once with `bluetoothctl`; the bond is stored by BlueZ and survives restarts. On Home Assistant OS, `bluetoothctl` runs on the host, reachable through the [SSH access to the host](https://developers.home-assistant.io/docs/operating-system/debugging/) on port 22222.
 
 Pairing with a passkey protects it against someone who listens in or steps in during that minute. Pairing without one ("Just Works") has no such protection; then pair where nobody else is around. Both give the integration the same access.
 
@@ -217,7 +217,7 @@ uv venv --python 3.14 && uv pip install -r requirements_test.txt \
 scripts/check.sh
 ```
 
-`scripts/check.sh` runs what CI runs: ruff, the changelog and translation checks, mypy, the tests with their coverage threshold and hassfest in Docker. The CI job HACS, which validates the repository for the Marketplace, runs on GitHub only.
+`scripts/check.sh` runs what CI runs: ruff, the changelog, link and translation checks, mypy, the tests with their coverage threshold and hassfest in Docker. The CI job HACS, which validates the repository for the Marketplace, runs on GitHub only.
 
 The tests simulate the machine's adapter and the button; no Bluetooth hardware is needed.
 

@@ -1,4 +1,4 @@
-# Integration quality scale, checked against the rules of Home Assistant 2026.11.
+# Integration quality scale, checked against the rules of Home Assistant 2026.12.
 # hassfest only validates this file for core integrations; it documents the
 # state of this custom integration rule by rule, and tests/test_quality_scale.py
 # fails while a rule is missing or not done.
@@ -75,7 +75,7 @@ rules:
     comment: No credentials; the bond lives in BlueZ on the host.
   test-coverage:
     status: done
-    comment: CI fails below 99 %.
+    comment: CI fails below 100 %.
 
   # Gold
   devices:

@@ -14,7 +14,7 @@ body:
     attributes:
       label: Integration version
       description: From the integration's entry under Settings → Devices & services, or the Marketplace.
-      placeholder: e.g. 0.5.0
+      placeholder: e.g. 0.6.0
     validations:
       required: true
   - type: input

@@ -11,7 +11,7 @@ FILE = (
     Path(__file__).parents[1] / "custom_components" / "bluetooth_button_plus" / "quality_scale.yaml"
 )
 
-# The rules of the quality scale in Home Assistant 2026.11, Bronze to Platinum
+# The rules of the quality scale in Home Assistant 2026.12, Bronze to Platinum
 RULES = {
     "action-setup",
     "appropriate-polling",
