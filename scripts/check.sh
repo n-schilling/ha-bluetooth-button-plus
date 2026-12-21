@@ -70,7 +70,7 @@ run "Translations match strings.json" \
     diff custom_components/bluetooth_button_plus/strings.json custom_components/bluetooth_button_plus/translations/en.json
 run "Strict typing" "$MYPY" custom_components
 run "Tests" "$PYTEST" -q \
-    --cov=custom_components.bluetooth_button_plus --cov-report=term-missing:skip-covered --cov-fail-under=99
+    --cov=custom_components.bluetooth_button_plus --cov-report=term-missing:skip-covered --cov-fail-under=100
 
 no_hassfest=false
 for arg in "$@"; do
